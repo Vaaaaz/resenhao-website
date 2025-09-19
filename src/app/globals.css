@@ -1,8 +1,13 @@
+@import url('https://fonts.googleapis.com/css2?family=Creepster&family=Nosifer&display=swap');
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #1a0a2e;
+  --foreground: #ff6b35;
+  --purple-dark: #1a0a2e;
+  --purple-medium: #2d1b69;
+  --orange-glow: #ff6b35;
+  --orange-bright: #ff8c42;
 }
 
 @theme inline {
@@ -12,15 +17,124 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+body {
+  background: linear-gradient(135deg, #1a0a2e 0%, #2d1b69 50%, #1a0a2e 100%);
+  color: var(--foreground);
+  font-family: 'Arial', sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Responsive improvements */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  height: 100%;
+}
+
+/* Halloween Font Classes */
+.font-halloween {
+  font-family: 'Creepster', cursive;
+}
+
+.font-spooky {
+  font-family: 'Nosifer', cursive;
+}
+
+/* Glowing Text Animation */
+@keyframes neon-glow {
+  0%, 100% {
+    text-shadow: 
+      0 0 5px #ff6b35,
+      0 0 10px #ff6b35,
+      0 0 15px #ff6b35,
+      0 0 20px #ff6b35;
+  }
+  50% {
+    text-shadow: 
+      0 0 2px #ff6b35,
+      0 0 5px #ff6b35,
+      0 0 8px #ff6b35,
+      0 0 12px #ff6b35;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.neon-glow {
+  animation: neon-glow 2s ease-in-out infinite alternate;
+}
+
+/* Flickering Animation */
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.flicker {
+  animation: flicker 1.5s ease-in-out infinite;
+}
+
+/* Twinkling Stars */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.twinkle {
+  animation: twinkle 2s ease-in-out infinite;
+}
+
+/* Flying Bats */
+@keyframes fly {
+  0% { transform: translateX(-100px) translateY(0px); }
+  25% { transform: translateX(25vw) translateY(-20px); }
+  50% { transform: translateX(50vw) translateY(10px); }
+  75% { transform: translateX(75vw) translateY(-15px); }
+  100% { transform: translateX(100vw) translateY(0px); }
+}
+
+.fly {
+  animation: fly 8s linear infinite;
+}
+
+/* Fog Animation */
+@keyframes fog {
+  0% { transform: translateY(100vh) scale(1); opacity: 0.1; }
+  50% { opacity: 0.3; }
+  100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+}
+
+.fog {
+  animation: fog 15s linear infinite;
+}
+
+/* Floating Animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+.float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Suspense Blur Effect */
+@keyframes suspense-blur {
+  0%, 100% { 
+    filter: blur(8px);
+    opacity: 0.6;
+  }
+  50% { 
+    filter: blur(4px);
+    opacity: 0.8;
+  }
+}
+
+.suspense-blur {
+  animation: suspense-blur 3s ease-in-out infinite;
 }
